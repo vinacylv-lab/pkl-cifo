@@ -1,30 +1,46 @@
 const inventaris = require("./data");
 
 function tampilkanBarang() {
+
     console.log("\n===== DATA INVENTARIS =====");
 
+    if (inventaris.length === 0) {
+        console.log("Belum ada data barang.");
+        return;
+    }
+
     inventaris.forEach((barang) => {
-        console.log(`
-ID        : ${barang.id}
-Nama      : ${barang.name}
-Kategori  : ${barang.category}
-Harga     : Rp${barang.price}
-Stok      : ${barang.stock}
-Kondisi   : ${barang.condition}
-----------------------------
-`);
+
+        console.log("--------------------------------");
+
+        console.log(`ID       : ${barang.id}`);
+        console.log(`Nama     : ${barang.name}`);
+        console.log(`Kategori : ${barang.category}`);
+        console.log(`Harga    : Rp${barang.price.toLocaleString("id-ID")}`);
+        console.log(`Stok     : ${barang.stock}`);
+        console.log(`Kondisi  : ${barang.condition}`);
+
     });
+
 }
 
 function tambahBarang(name, category, price, stock, condition) {
 
-    if (!name || !category || !condition ||
-        !Number.isFinite(price) || !Number.isFinite(stock) ||
-        price <= 0 || stock < 0 ||
+    if (
+        typeof name !== "string" ||
+        !name.trim() ||
+        typeof category !== "string" ||
+        !category.trim() ||
+        !Number.isFinite(price) ||
+        price <= 0 ||
         !Number.isInteger(stock) ||
-        !["Baik", "Rusak"].includes(condition)) {
-        console.log("Input barang tidak valid!");
-        return false;
+        stock < 0 ||
+        !["Baik", "Rusak"].includes(condition)
+    ) {
+
+        console.log("Input tidak valid.");
+        return null;
+
     }
 
     const idBaru = inventaris.length > 0
@@ -32,115 +48,165 @@ function tambahBarang(name, category, price, stock, condition) {
         : 1;
 
     const barangBaru = {
+
         id: idBaru,
-        name: name,
-        category: category,
-        price: price,
-        stock: stock,
-        condition: condition
+        name: name.trim(),
+        category: category.trim(),
+        price,
+        stock,
+        condition
+
     };
 
     inventaris.push(barangBaru);
 
-    console.log("Barang berhasil ditambahkan!");
+    console.log("Barang berhasil ditambahkan.");
+
     return barangBaru;
+
 }
 
 function cariBarang(id) {
-    const barang = inventaris.find((item) => item.id === id);
+
+    const barang = inventaris.find(
+        (item) => item.id === Number(id)
+    );
 
     if (!barang) {
-        console.log("Barang dengan ID tersebut tidak ditemukan!");
+
+        console.log(`Barang dengan ID ${id} tidak ditemukan.`);
         return null;
+
     }
 
     return barang;
+
 }
 
 function ubahBarang(id, dataBaru) {
+
     const barang = cariBarang(id);
 
     if (!barang) {
         return false;
     }
 
-    const { name, category, price, stock, condition } = dataBaru;
+    const {
+        name,
+        category,
+        price,
+        stock,
+        condition
+    } = dataBaru;
 
     if (
-        typeof name !== "string" || !name.trim() ||
-        typeof category !== "string" || !category.trim() ||
-        !Number.isFinite(price) || price <= 0 ||
-        !Number.isInteger(stock) || stock < 0 ||
+        typeof name !== "string" ||
+        !name.trim() ||
+        typeof category !== "string" ||
+        !category.trim() ||
+        !Number.isFinite(price) ||
+        price <= 0 ||
+        !Number.isInteger(stock) ||
+        stock < 0 ||
         !["Baik", "Rusak"].includes(condition)
     ) {
-        console.log("Data perubahan tidak valid!");
+
+        console.log("Data perubahan tidak valid.");
         return false;
+
     }
 
-    barang.name = name;
-    barang.category = category;
-    barang.price = price;
-    barang.stock = stock;
-    barang.condition = condition;
+    Object.assign(barang, {
 
-    console.log("Data barang berhasil diubah!");
+        name: name.trim(),
+        category: category.trim(),
+        price,
+        stock,
+        condition
+
+    });
+
+    console.log("Data barang berhasil diubah.");
+
     return true;
+
 }
 
 function hapusBarang(id) {
-    const index = inventaris.findIndex((item) => item.id === id);
+
+    const index = inventaris.findIndex(
+        (item) => item.id === Number(id)
+    );
 
     if (index === -1) {
-        console.log("Barang tidak ditemukan!");
+
+        console.log(`Barang dengan ID ${id} tidak ditemukan.`);
         return false;
+
     }
 
-    inventaris.splice(index, 1);
+    const barangDihapus = inventaris.splice(index, 1)[0];
 
-    console.log("Barang berhasil dihapus!");
+    console.log(`Barang "${barangDihapus.name}" berhasil dihapus.`);
+
     return true;
+
 }
 
 function filterKategori(kategori) {
-    return inventaris.filter((barang) =>
-        barang.category.toLowerCase() === kategori.toLowerCase()
+
+    return inventaris.filter(
+        (barang) =>
+            barang.category.toLowerCase() === String(kategori).toLowerCase()
     );
+
 }
 
 function filterKondisi(kondisi) {
-    return inventaris.filter((barang) =>
-        barang.condition.toLowerCase() === kondisi.toLowerCase()
+
+    return inventaris.filter(
+        (barang) =>
+            barang.condition.toLowerCase() === String(kondisi).toLowerCase()
     );
+
 }
 
 function totalStok() {
-    return inventaris.reduce((total, barang) => {
-        return total + barang.stock;
-    }, 0);
+
+    return inventaris.reduce(
+        (total, barang) => total + barang.stock,
+        0
+    );
+
 }
 
 function totalNilai() {
-    return inventaris.reduce((total, barang) => {
-        return total + (barang.price * barang.stock);
-    }, 0);
+
+    return inventaris.reduce(
+        (total, barang) => total + (barang.price * barang.stock),
+        0
+    );
+
 }
 
 function statistikKondisi() {
-    const baik = inventaris.filter((barang) =>
-        barang.condition === "Baik"
-    ).length;
-
-    const rusak = inventaris.filter((barang) =>
-        barang.condition === "Rusak"
-    ).length;
 
     return {
-        baik: baik,
-        rusak: rusak
+
+        baik: inventaris.filter(
+            (barang) => barang.condition === "Baik"
+        ).length,
+
+        rusak: inventaris.filter(
+            (barang) => barang.condition === "Rusak"
+        ).length
+
     };
+
 }
 
 module.exports = {
+
     inventaris,
     tampilkanBarang,
     tambahBarang,
@@ -152,4 +218,5 @@ module.exports = {
     totalStok,
     totalNilai,
     statistikKondisi
+
 };
