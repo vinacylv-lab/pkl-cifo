@@ -1,5 +1,4 @@
 const inventaris = [
-
     {
         id: 1,
         name: "Laptop",
@@ -8,7 +7,6 @@ const inventaris = [
         stock: 5,
         condition: "Baik"
     },
-
     {
         id: 2,
         name: "Komputer",
@@ -17,7 +15,6 @@ const inventaris = [
         stock: 4,
         condition: "Baik"
     },
-
     {
         id: 3,
         name: "Printer",
@@ -26,7 +23,6 @@ const inventaris = [
         stock: 2,
         condition: "Rusak"
     },
-
     {
         id: 4,
         name: "Proyektor",
@@ -35,7 +31,6 @@ const inventaris = [
         stock: 3,
         condition: "Baik"
     },
-
     {
         id: 5,
         name: "Meja",
@@ -44,7 +39,6 @@ const inventaris = [
         stock: 10,
         condition: "Baik"
     },
-
     {
         id: 6,
         name: "Kursi",
@@ -53,7 +47,6 @@ const inventaris = [
         stock: 15,
         condition: "Baik"
     },
-
     {
         id: 7,
         name: "Speaker",
@@ -62,7 +55,6 @@ const inventaris = [
         stock: 2,
         condition: "Rusak"
     },
-
     {
         id: 8,
         name: "Mouse",
@@ -71,16 +63,14 @@ const inventaris = [
         stock: 8,
         condition: "Baik"
     },
-
     {
         id: 9,
         name: "Keyboard",
         category: "Aksesoris",
-        price: 200000,
+        price: 2000000,
         stock: 6,
         condition: "Baik"
     },
-
     {
         id: 10,
         name: "Scanner",
@@ -89,7 +79,6 @@ const inventaris = [
         stock: 1,
         condition: "Baik"
     }
-
 ];
 
 module.exports = inventaris;
