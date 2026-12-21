@@ -11,35 +11,50 @@ let daftarBarang = [
     "Mouse"
 ];
 
-console.log("===== DAFTAR BARANG =====");
+function tampilkanDaftar() {
 
-for (let i = 0; i < daftarBarang.length; i++) {
-    console.log(`${i + 1}. ${daftarBarang[i]}`);
+    daftarBarang.forEach((nama, index) => {
+        console.log(`${index + 1}. ${nama}`);
+    });
+
 }
+
+console.log("===== TAHAP 3: ARRAY =====");
+
+console.log("\nDaftar awal barang:");
+tampilkanDaftar();
 
 daftarBarang.push("Scanner");
 
-console.log("\nSetelah menambahkan barang:");
-console.log(daftarBarang);
+console.log("\nSetelah menambahkan Scanner:");
+tampilkanDaftar();
 
-daftarBarang.splice(0, 1);
+const indexHapus = 2;
 
-console.log("\nSetelah menghapus barang:");
-console.log(daftarBarang);
+daftarBarang.splice(indexHapus, 1);
 
-let cariBarang = "Printer";
+console.log("\nSetelah menghapus barang index 2:");
+tampilkanDaftar();
 
-let hasilCari = daftarBarang.indexOf(cariBarang);
+const namaDicari = "Proyektor";
 
-if (hasilCari !== -1) {
-    console.log(`\nBarang ${cariBarang} ditemukan pada index ${hasilCari}`);
+const indexDitemukan = daftarBarang.findIndex(
+    (nama) => nama.toLowerCase() === namaDicari.toLowerCase()
+);
+
+if (indexDitemukan !== -1) {
+
+    console.log(`\n${namaDicari} ditemukan pada index ${indexDitemukan}.`);
+
 } else {
-    console.log("\nBarang tidak ditemukan");
+
+    console.log(`\n${namaDicari} tidak ditemukan.`);
+
 }
 
-console.log("\nJumlah barang: " + daftarBarang.length);
+console.log(`Jumlah barang saat ini: ${daftarBarang.length}`);
 
-daftarBarang.pop();
+const barangTerakhir = daftarBarang.pop();
 
-console.log("\nSetelah menggunakan pop():");
-console.log(daftarBarang);
+console.log(`\nBarang yang dihapus: ${barangTerakhir}`);
+console.log(`Jumlah barang setelah pop(): ${daftarBarang.length}`);
