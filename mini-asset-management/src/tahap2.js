@@ -1,104 +1,70 @@
-const namaBarang1 = "Laptop";
-const hargaBarang1 = 7500000;
-const kondisiBarang1 = "Baik";
+// TAHAP 2: CONDITIONAL DAN LOOPING
 
-const namaBarang2 = "Proyektor";
-const hargaBarang2 = 4500000;
-const kondisiBarang2 = "Baik";
+const daftarBarang = [
+    { nama: "Laptop", harga: 7500000, kondisi: "Baik" },
+    { nama: "Proyektor", harga: 4500000, kondisi: "Baik" },
+    { nama: "Meja", harga: 1500000, kondisi: "Rusak" }
+];
 
-const namaBarang3 = "Meja";
-const hargaBarang3 = 1500000;
-const kondisiBarang3 = "Rusak";
+console.log("===== TAHAP 2: CONDITIONAL DAN LOOPING =====");
 
-console.log("====================================");
-console.log("       MINI ASSET MANAGEMENT");
-console.log("====================================");
+for (let i = 0; i < daftarBarang.length; i++) {
 
-for (let i = 1; i <= 3; i++) {
-    let namaBarang;
-    let hargaBarang;
-    let kondisiBarang;
-
-    switch (i) {
-        case 1:
-            namaBarang = namaBarang1;
-            hargaBarang = hargaBarang1;
-            kondisiBarang = kondisiBarang1;
-            break;
-
-        case 2:
-            namaBarang = namaBarang2;
-            hargaBarang = hargaBarang2;
-            kondisiBarang = kondisiBarang2;
-            break;
-
-        case 3:
-            namaBarang = namaBarang3;
-            hargaBarang = hargaBarang3;
-            kondisiBarang = kondisiBarang3;
-            break;
-    }
-
+    const barang = daftarBarang[i];
     let statusBarang;
 
-    if (kondisiBarang === "Baik") {
-        statusBarang = "Layak Digunakan";
+    if (barang.kondisi === "Baik") {
+        statusBarang = "Layak digunakan";
     } else {
-        statusBarang = "Perlu Perbaikan";
+        statusBarang = "Perlu perbaikan";
     }
 
     let kategoriHarga;
 
-    if (hargaBarang < 2000000) {
+    if (barang.harga < 2000000) {
         kategoriHarga = "Murah";
-    } else if (hargaBarang <= 5000000) {
+    } else if (barang.harga <= 5000000) {
         kategoriHarga = "Sedang";
     } else {
         kategoriHarga = "Mahal";
     }
 
-    console.log(`\nDATA BARANG ${i}`);
-    console.log(`Nama           : ${namaBarang}`);
-    console.log(`Harga          : Rp${hargaBarang}`);
-    console.log(`Kondisi        : ${kondisiBarang}`);
+    console.log(`\n${i + 1}. ${barang.nama}`);
+    console.log(`Harga          : Rp${barang.harga.toLocaleString("id-ID")}`);
+    console.log(`Kondisi        : ${barang.kondisi}`);
     console.log(`Status         : ${statusBarang}`);
-    console.log(`Kategori Harga : ${kategoriHarga}`);
+    console.log(`Kategori harga : ${kategoriHarga}`);
 }
 
-console.log("\n====================================");
-console.log("             MENU UTAMA");
-console.log("====================================");
-console.log("1. Lihat Total Harga Barang");
-console.log("2. Lihat Informasi Inventaris");
-console.log("0. Keluar");
+console.log("\n===== MENU SEDERHANA =====");
 
-let pilihanMenu = 1;
+const pilihanMenu = 1;
+let ulang = true;
 
-while (pilihanMenu !== 0) {
+while (ulang) {
 
     switch (pilihanMenu) {
 
         case 1:
-            console.log("\nMENU 1: TOTAL HARGA BARANG");
+            console.log("Menu 1: Menampilkan daftar barang");
 
-            const totalHarga =
-                hargaBarang1 + hargaBarang2 + hargaBarang3;
-
-            console.log(`Total Harga: Rp${totalHarga}`);
+            daftarBarang.forEach((barang) => {
+                console.log("- " + barang.nama);
+            });
             break;
 
         case 2:
-            console.log("\nMENU 2: INFORMASI INVENTARIS");
-            console.log("Jumlah Barang: 3");
-            console.log("Laptop, Proyektor, dan Meja");
+            console.log("Menu 2: Menghitung jumlah barang");
+            console.log(`Jumlah barang: ${daftarBarang.length}`);
+            break;
+
+        case 0:
+            console.log("Keluar dari menu.");
             break;
 
         default:
-            console.log("\nPilihan menu tidak tersedia.");
-            break;
+            console.log("Pilihan menu tidak tersedia.");
     }
 
-    pilihanMenu = 0;
+    ulang = false;
 }
-
-console.log("\nProgram selesai.");
