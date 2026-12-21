@@ -23,23 +23,16 @@ Program sederhana untuk mengelola inventaris barang sekolah menggunakan JavaScri
 ## Cara Menjalankan
 
 Pastikan Node.js sudah terinstal.
-
 Buka terminal Visual Studio Code dan jalankan:
-
 node src/main.js
 
 ## Menjalankan Setiap Tahap
 
 node src/tahap1.js
-
 node src/tahap2.js
-
 node src/tahap-3.js
-
 node src/tahap4.js
-
 node src/tahap5.js
-
 node src/tahap6.js
 
 ## Struktur Project
@@ -61,5 +54,4 @@ mini-asset-management/
 
 Data inventaris disimpan menggunakan array of objects
 selama program berjalan.
-
 Data tidak tersimpan permanen setelah program ditutup.
