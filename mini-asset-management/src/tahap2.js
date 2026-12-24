@@ -1,5 +1,3 @@
-// TAHAP 2: CONDITIONAL DAN LOOPING
-
 const daftarBarang = [
     { nama: "Laptop", harga: 7500000, kondisi: "Baik" },
     { nama: "Proyektor", harga: 4500000, kondisi: "Baik" },
