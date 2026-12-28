@@ -1,132 +1,105 @@
-function prosesPertama() {
+const fs = require("fs/promises");
+const path = require("path");
+
+const filePath = path.join(__dirname, "../data/assets.json");
+
+function prosesSatu() {
     return new Promise((resolve) => {
         setTimeout(() => {
-            resolve("Proses pertama selesai");
+            resolve("Proses satu selesai");
         }, 1000);
     });
 }
 
-function prosesKedua() {
+function prosesDua() {
     return new Promise((resolve) => {
         setTimeout(() => {
-            resolve("Proses kedua selesai");
-        }, 1500);
-    });
-}
-
-function prosesKetiga() {
-    return new Promise((resolve, reject) => {
-        setTimeout(() => {
-            reject("Proses ketiga gagal");
-        }, 1000);
-    });
-}
-
-console.log("===== MENGGUNAKAN THEN DAN CATCH =====");
-
-prosesPertama()
-    .then((hasil) => {
-        console.log(hasil);
-        return prosesKedua();
-    })
-    .then((hasil) => {
-        console.log(hasil);
-        return prosesKetiga();
-    })
-    .then((hasil) => {
-        console.log(hasil);
-    })
-    .catch((error) => {
-        console.log("Terjadi kesalahan:", error);
-    });
-
-async function jalankanAsync() {
-    console.log("\n===== MENGGUNAKAN ASYNC DAN AWAIT =====");
-
-    try {
-        const hasil1 = await prosesPertama();
-        console.log(hasil1);
-
-        const hasil2 = await prosesKedua();
-        console.log(hasil2);
-
-        const hasil3 = await prosesKetiga();
-        console.log(hasil3);
-
-    } catch (error) {
-        console.log("Terjadi kesalahan:", error);
-    }
-}
-
-function tanpaMenunggu() {
-    console.log("\n===== TANPA MENUNGGU =====");
-
-    console.log("Proses dimulai");
-
-    prosesPertama().then((hasil) => {
-        console.log(hasil);
-    });
-
-    console.log("Proses berikutnya langsung dijalankan");
-}
-
-async function denganMenunggu() {
-    console.log("\n===== MENGGUNAKAN AWAIT =====");
-
-    console.log("Proses dimulai");
-
-    const hasil = await prosesPertama();
-    console.log(hasil);
-
-    console.log("Proses berikutnya dijalankan");
-}
-
-function ambilDataInventaris() {
-    return new Promise((resolve) => {
-        setTimeout(() => {
-            const barang = [
-                {
-                    id: 1,
-                    nama: "Laptop",
-                    harga: 7500000
-                },
-                {
-                    id: 2,
-                    nama: "Proyektor",
-                    harga: 4500000
-                },
-                {
-                    id: 3,
-                    nama: "Meja",
-                    harga: 800000
-                }
-            ];
-
-            resolve(barang);
+            resolve("Proses dua selesai");
         }, 2000);
     });
 }
 
-async function tampilkanInventaris() {
-    console.log("\n===== DATA INVENTARIS =====");
-    console.log("Sedang mengambil data inventaris...");
+function prosesTiga() {
+    return new Promise((resolve, reject) => {
+        setTimeout(() => {
+            reject(new Error("Proses tiga gagal"));
+        }, 1000);
+    });
+}
+
+function ambilDataInventaris() {
+    return new Promise((resolve, reject) => {
+        setTimeout(async () => {
+            try {
+                const isiFile = await fs.readFile(filePath, "utf8");
+                const data = JSON.parse(isiFile);
+
+                resolve(data);
+            } catch (error) {
+                reject(error);
+            }
+        }, 2000);
+    });
+}
+
+async function jalankanLatihan() {
+
+    // 1. TANPA MENUNGGU
+    console.log("\n=== TANPA MENUNGGU ===");
+
+    prosesSatu().then(console.log);
+    prosesDua().then(console.log);
+
+    console.log("Program tetap berjalan tanpa menunggu.");
+
+    await new Promise(resolve => setTimeout(resolve, 2200));
+
+
+    console.log("\n=== MENGGUNAKAN THEN DAN CATCH ===");
+
+    await prosesSatu()
+        .then(hasil => {
+            console.log(hasil);
+            return prosesTiga();
+        })
+        .then(hasil => {
+            console.log(hasil);
+        })
+        .catch(error => {
+            console.log("Error ditangani:", error.message);
+        });
+
+
+    console.log("\n=== MENGGUNAKAN ASYNC/AWAIT ===");
 
     try {
+        const hasil1 = await prosesSatu();
+        console.log(hasil1);
+
+        const hasil2 = await prosesDua();
+        console.log(hasil2);
+
+        const hasil3 = await prosesTiga();
+        console.log(hasil3);
+
+    } catch (error) {
+        console.log("Error ditangani try/catch:", error.message);
+    }
+
+
+    console.log("\n=== MENGAMBIL DATA INVENTARIS ===");
+
+    try {
+        console.log("Sedang mengambil data...");
+
         const data = await ambilDataInventaris();
 
-        console.log("Data inventaris berhasil diambil:");
+        console.log("Data berhasil diambil:");
         console.log(data);
 
     } catch (error) {
-        console.log("Gagal mengambil data:", error);
+        console.log("Gagal mengambil data:", error.message);
     }
 }
 
-async function main() {
-    await jalankanAsync();
-    tanpaMenunggu();
-    await denganMenunggu();
-    await tampilkanInventaris();
-}
-
-main();
+jalankanLatihan();
